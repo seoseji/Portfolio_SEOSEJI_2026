@@ -127,8 +127,25 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cursor);outline-off
 .dgrid+.long-hint{text-align:center}
 .dgrid .long{width:100%}
 
-/* ---------- 다음 페이지 ---------- */
-.next{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-block:clamp(64px,12vh,140px) clamp(40px,6vh,64px)}
+/* ---------- 편집디자인: 왼쪽 책 목업 · 오른쪽 전체 표지와 내지 (모든 호가 같은 크기) ---------- */
+.bk{display:grid;grid-template-columns:minmax(0,240fr) minmax(0,456fr);gap:8px 24px;align-items:start;max-width:720px;margin-inline:auto}
+.bk+.bk{margin-top:clamp(36px,6vh,64px)}
+.bk .cap{grid-column:1/-1;margin-top:4px}
+.bk-mock{position:relative;box-shadow:0 14px 30px rgba(30,33,45,.28);border-radius:2px 8px 8px 2px;overflow:hidden}
+.bk-mock::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.28) 0,rgba(255,255,255,.22) 2.5%,rgba(0,0,0,.16) 4.5%,rgba(0,0,0,0) 8%)}
+.bk-side{display:grid;gap:14px;min-width:0}
+.bk-mock img{aspect-ratio:210/297;object-fit:cover}
+.bk-side>.zoom img{aspect-ratio:2.03;object-fit:cover}
+.bk-pages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.bk-pages .zoom{box-shadow:0 2px 8px rgba(30,33,45,.14)}
+.bk-wide .bk-pages{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:560px){
+  .bk{grid-template-columns:1fr}
+  .bk-mock{width:62%;margin:0 auto 6px}
+  .bk-pages{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* ---------- 다음 페이지 ---------- */.next{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-block:clamp(64px,12vh,140px) clamp(40px,6vh,64px)}
 .next a{text-decoration:none;display:block}
 .next small{display:block;font-family:var(--display);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .next .big{font-family:var(--display);text-transform:uppercase;font-size:clamp(36px,6vw,96px);line-height:.9;letter-spacing:-.04em;transition:letter-spacing .4s}
@@ -198,13 +215,14 @@ const MEDIA={
   blog:{ko:'블로그 썸네일',en:'In search'},
   detail:{ko:'상세페이지',en:'Before buying'},
   print:{ko:'기타 인쇄물',en:'Up close'},
+  book:{ko:'편집디자인',en:'On the desk'},
   padding:{ko:'신소재 패딩 광고',en:'Project 01'},
   still:{ko:'남성 올인원 로션 광고',en:'Project 02'},
   fizz:{ko:'오렌지 음료 광고',en:'Project 03'}
 };
 const PARTS={
   archive:{ch:'CH 01',k:'CH 01 · Client Work',name:'실무 프로젝트',lead:'실제 현업에 적용된 실무 디자인 결과물입니다.',
-    order:['outdoor','banner','flyer','poster','insta','blog','detail','print'],
+    order:['outdoor','banner','flyer','poster','insta','blog','detail','book','print'],
     items:[
       {m:'outdoor',kind:'stand',title:'노모어피자 스탠드 배너',sub:'물통 X배너 4종 · 양면 윈드배너 4종',
         units:[['x','assets/outdoor/xbanner-01.jpg'],['x','assets/outdoor/xbanner-02.jpg'],['x','assets/outdoor/xbanner-03.jpg'],['x','assets/outdoor/xbanner-04.jpg'],
@@ -269,6 +287,16 @@ const PARTS={
       {m:'detail',kind:'details',title:'제품 상세페이지',
         pages:[['assets/detail/wonchik-mist.jpg','원칙 퍼퓸 바디미스트'],['assets/detail/nko-humidifier.jpg','nko 무지개 가습기']],
         tool:'Photoshop',time:'건당 2일',point:'첫 화면에 무료배송 · 특가 같은 혜택을 두고, 사용 장면 → 제품 특징 → 제품 정보 순서로 이어지게 구성'},
+      {m:'book',kind:'books',title:'국어 월간지 「한수달」',
+        books:[
+          {n:3,t:'EBS 수능특강 독서 분석집',pages:6},
+          {n:4,t:'EBS 수능특강 문학 변형 문제집',pages:6},
+          {n:5,t:'한수 독서 모음집',pages:6},
+          {n:6,t:'한수 문학 모음집',pages:6},
+          {n:7,t:'한수 화작문 모음집',pages:6},
+          {n:8,t:'EBS 수능완성 분석집',pages:[1,3,4],wide:1},
+          {n:9,t:'종합편',pages:6}],
+        tool:'InDesign, Illustrator',point:'달과 제목 부분을 공통으로 두고 호마다 배경과 색을 바꿔, 나란히 놓으면 하나의 시리즈로 보이게 구성.'},
       {m:'print',kind:'cards',title:'명함',sub:'4종, 모두 앞뒷면 — 누르면 크게 보기',
         cards:[{t:'키오 명함',f:'assets/etc/card-kio-1f.jpg',b:'assets/etc/card-kio-1b.jpg'},
                {t:'키오컴퍼니 명함 · 박람회용',f:'assets/etc/card-kio-2f.jpg',b:'assets/etc/card-kio-2b.jpg'},
@@ -321,12 +349,13 @@ const SHORT={
   blog:'블로그 글 목록에 보이는 썸네일.',
   detail:'이벤트 페이지와 제품 상세페이지.',
   print:'명함, 냉장고 스티커, 미니배너.',
+  book:'국어 월간지의 표지와 내지 조판.',
   padding:'에어로젤 소재 패딩의 영상, 상세페이지, 광고 이미지.',
   still:'남성 올인원 로션 STILL.의 영상, 상세페이지,<br>광고 이미지.',
   fizz:'직접 그린 캐릭터로 라벨과 영상까지 만든<br>오렌지 음료 광고.'
 };
 /* TOOL 이름 → 공식 로고 파일(icons 폴더). 목록에 없는 도구는 글자로 표시 */
-const TOOL_ICON={'Photoshop':'photoshop.svg','Illustrator':'illustrator.svg','Premiere Pro':'premiere.svg','Figma':'figma-color.svg',
+const TOOL_ICON={'Photoshop':'photoshop.svg','Illustrator':'illustrator.svg','InDesign':'indesign.svg','Premiere Pro':'premiere.svg','Figma':'figma-color.svg',
   'Firefly':'firefly.svg','Higgsfield':'higgsfield.png','Suno':'suno.svg','Claude':'claude.svg'};
 /* 정렬 · 타이밍 상수 */
 const JUMP_SETTLE_MS=4000;      // 목차 이동 후 이미지 로드에 맞춰 위치를 다시 맞추는 시간
@@ -353,6 +382,12 @@ const RENDERERS={
   hang:it=>it.layout==='mix'
     ?`<div class="row">${it.hangs.map(h=>`<figure style="--r:${h.r}">${zoomButton(h.s,h.label)}<figcaption class="cap">${h.label}</figcaption></figure>`).join('')}</div>`
     :`<div class="g c2 end">${it.hangs.map(h=>`<figure class="${h.r>3?'full':''}">${zoomButton(h.s,h.label)}<figcaption class="cap">${h.label}</figcaption></figure>`).join('')}</div>`,
+  books:it=>it.books.map(b=>{const name=`한수달 ${b.n}호`,base=`assets/book/b${b.n}`;
+    return `<figure class="bk ${b.wide?'bk-wide':''}">
+      <div class="bk-mock">${zoomButton(base+'-mock.jpg',name+' 표지')}</div>
+      <div class="bk-side">${zoomButton(base+'-cover.jpg',name+' 전체 표지')}<div class="bk-pages">${(Array.isArray(b.pages)?b.pages:Array.from({length:b.pages},(_,i)=>i+1)).map((n,i)=>zoomButton(`${base}-p${n}.jpg`,`${name} 내지 ${i+1}`)).join('')}</div></div>
+      <figcaption class="cap">${name} · ${b.t}</figcaption>
+    </figure>`}).join(''),
   site:it=>`<div class="g c2">${it.slides.map((s,i)=>zoomButton(s,`롤링배너 ${i+1}`)).join('')}</div>`,
   popup:it=>`<div class="g c3">${it.slides.map((s,i)=>zoomButton(s,`팝업배너 ${i+1}`)).join('')}</div>`,
   flyers:it=>`<div class="g c2 flyers">${it.flyers.map(x=>`<figure class="${x.cls==='wide'?'full':''}"><div class="pair">${zoomButton(x.f,x.t+' 앞면')}${zoomButton(x.b,x.t+' 뒷면')}</div><figcaption class="cap">${x.t} · 앞면 / 뒷면</figcaption></figure>`).join('')}</div>`,
