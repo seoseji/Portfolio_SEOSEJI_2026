@@ -289,13 +289,13 @@ const PARTS={
         tool:'Photoshop',time:'건당 2일',point:'첫 화면에 무료배송 · 특가 같은 혜택을 두고, 사용 장면 → 제품 특징 → 제품 정보 순서로 이어지게 구성'},
       {m:'book',kind:'books',title:'국어 월간지 「한수달」',
         books:[
-          {n:3,t:'EBS 수능특강 독서 분석집',pages:6},
-          {n:4,t:'EBS 수능특강 문학 변형 문제집',pages:6},
-          {n:5,t:'한수 독서 모음집',pages:6},
-          {n:6,t:'한수 문학 모음집',pages:6},
-          {n:7,t:'한수 화작문 모음집',pages:6},
-          {n:8,t:'EBS 수능완성 분석집',pages:[1,3,4],wide:1},
-          {n:9,t:'종합편',pages:6}],
+          {n:3,t:'EBS 수능특강 독서 분석집',pages:6,v:2},
+          {n:4,t:'EBS 수능특강 문학 변형 문제집',pages:6,v:2},
+          {n:5,t:'한수 독서 모음집',pages:6,v:2},
+          {n:6,t:'한수 문학 모음집',pages:6,v:2},
+          {n:7,t:'한수 화작문 모음집',pages:6,v:2},
+          {n:8,t:'EBS 수능완성 분석집',pages:3,wide:1,v:2},
+          {n:9,t:'종합편',pages:6,v:2}],
         tool:'InDesign, Illustrator',point:'달과 제목 부분을 공통으로 두고 호마다 배경과 색을 바꿔, 나란히 놓으면 하나의 시리즈로 보이게 구성.'},
       {m:'print',kind:'cards',title:'명함',sub:'4종, 모두 앞뒷면 — 누르면 크게 보기',
         cards:[{t:'키오 명함',f:'assets/etc/card-kio-1f.jpg',b:'assets/etc/card-kio-1b.jpg'},
@@ -385,7 +385,7 @@ const RENDERERS={
   books:it=>it.books.map(b=>{const name=`한수달 ${b.n}호`,base=`assets/book/b${b.n}`;
     return `<figure class="bk ${b.wide?'bk-wide':''}">
       <div class="bk-mock">${zoomButton(base+'-mock.jpg',name+' 표지')}</div>
-      <div class="bk-side">${zoomButton(base+'-cover.jpg',name+' 전체 표지')}<div class="bk-pages">${(Array.isArray(b.pages)?b.pages:Array.from({length:b.pages},(_,i)=>i+1)).map((n,i)=>zoomButton(`${base}-p${n}.jpg`,`${name} 내지 ${i+1}`)).join('')}</div></div>
+      <div class="bk-side">${zoomButton(base+'-cover.jpg',name+' 전체 표지')}<div class="bk-pages">${(Array.isArray(b.pages)?b.pages:Array.from({length:b.pages},(_,i)=>i+1)).map((n,i)=>zoomButton(`${base}-p${n}.jpg${b.v?'?v='+b.v:''}`,`${name} 내지 ${i+1}`)).join('')}</div></div>
       <figcaption class="cap">${name} · ${b.t}</figcaption>
     </figure>`}).join(''),
   site:it=>`<div class="g c2">${it.slides.map((s,i)=>zoomButton(s,`롤링배너 ${i+1}`)).join('')}</div>`,
